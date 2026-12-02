@@ -39,3 +39,6 @@ alias dsh="docker run --rm -it --entrypoint='/bin/sh' "
 
 # Fabric
 alias fabric='fabric-ai'
+
+# Willhelm
+alias willhelm-dev='uv run --package cli Willhelm'

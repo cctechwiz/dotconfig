@@ -52,14 +52,6 @@ eval "$(starship init zsh)"
 # https://sqlite-utils.datasette.io/en/stable/installation.html
 eval "$(_SQLITE_UTILS_COMPLETE=zsh_source sqlite-utils)"
 
-# https://github.com/Schniz/fnm?tab=readme-ov-file#zsh
-eval "$(fnm env --use-on-cd --shell zsh)"
-
-# deepsource CLI completions
-fpath=(~/.zsh/completions $fpath)
-
-autoload -U compinit && compinit
-
 
 # Herd injected NVM configuration
 export NVM_DIR="/Users/jmaxwell/Library/Application Support/Herd/config/nvm"
@@ -95,3 +87,18 @@ export HERD_PHP_85_INI_SCAN_DIR="/Users/jmaxwell/Library/Application Support/Her
 
 # Herd injected PHP 8.4 configuration.
 export HERD_PHP_84_INI_SCAN_DIR="/Users/jmaxwell/Library/Application Support/Herd/config/php/84/"
+eval "$(uv generate-shell-completion zsh)"
+eval "$(uvx --generate-shell-completion zsh)"
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/jmaxwell/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+# End of Docker CLI completions
+
+# deepsource CLI completions
+fpath=(~/.zsh/completions $fpath)
+
+# https://github.com/Schniz/fnm?tab=readme-ov-file#zsh
+eval "$(fnm env --use-on-cd --shell zsh)"
+
+autoload -U compinit && compinit
