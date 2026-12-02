@@ -18,6 +18,13 @@ alias vim='nvim'
 alias v='nvim .'
 alias vimdiff='nvim -d '
 
+# Emacs
+alias emacs='emacs -nw'
+# Run after every Emacs version change. Doom disables ahead-of-time native
+# compilation by default, so a new Emacs leaves a stale eln cache that gets
+# JIT-compiled during interactive sessions -> multi-second input lag.
+alias doom-recompile='doom sync -b --aot -j 8'
+
 # Ripgrep
 alias rf="rg --files-with-matches"
 

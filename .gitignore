@@ -31,3 +31,15 @@ configstore/
 
 # Games
 StardewValley/
+
+# Secrets / app state
+fencer/
+1Password/
+cagent/
+opencode/node_modules/
+
+# Doom Emacs core (separate git clone; install per doomemacs docs)
+emacs/
+
+# Work-specific (kept local)
+bin/list-prs

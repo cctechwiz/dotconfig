@@ -55,6 +55,9 @@ eval "$(_SQLITE_UTILS_COMPLETE=zsh_source sqlite-utils)"
 # https://github.com/Schniz/fnm?tab=readme-ov-file#zsh
 eval "$(fnm env --use-on-cd --shell zsh)"
 
+# deepsource CLI completions
+fpath=(~/.zsh/completions $fpath)
+
 autoload -U compinit && compinit
 
 
