@@ -37,7 +37,8 @@ fencer/
 1Password/
 cagent/
 willhelm/
-obsidian-headless/   # obsidian-headless (ob) login token + sync state
+# obsidian-headless (ob): login token + sync state
+obsidian-headless/
 opencode/node_modules/
 
 # Doom Emacs core (separate git clone; install per doomemacs docs)
