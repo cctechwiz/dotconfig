@@ -42,10 +42,10 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
-for file in $HOME/.config/zsh/aliases*; do
+for file in $HOME/.config/zsh/aliases*(N); do
     source "$file"
 done
-for file in $HOME/.config/zsh/secrets*; do
+for file in $HOME/.config/zsh/secrets*(N); do
     source "$file"
 done
 
