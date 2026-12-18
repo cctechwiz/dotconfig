@@ -1,5 +1,6 @@
-# Automatically start tmux if not already inside tmux
-if [[ -z "$TMUX" ]]; then
+# Automatically start tmux if not already inside tmux.
+# Not inside Rex (it sets REX_BLOCK): Rex is the multiplexer there.
+if [[ -z "$TMUX" && -z "$REX_BLOCK" ]] && command -v tmux >/dev/null; then
     tmux
     # Exit the shell when tmux is exited
     exit
@@ -18,18 +19,20 @@ ZSH_THEME="" # Using Starship instead (see below)
 #ZSH_THEME="amuse"
 
 # Init fzf key bindings and fuzzy completion
-source <(fzf --zsh)
+command -v fzf >/dev/null && source <(fzf --zsh)
 
-# Init Homebrew, which adds environment variables
-eval "$(brew shellenv)"
-fpath=($HOMEBREW_PREFIX/share/zsh/site-functions $fpath)
+# Init Homebrew, which adds environment variables (macOS only)
+if [[ "$OSTYPE" == darwin* ]]; then
+  eval "$(brew shellenv)"
+  fpath=($HOMEBREW_PREFIX/share/zsh/site-functions $fpath)
+fi
 
 plugins=(
 # Built-in Plugins: https://github.com/ohmyzsh/ohmyzsh/wiki/Plugins
   #gh      # https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/gh
   git     # https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git
+  ${${(M)OSTYPE:#darwin*}:+macos}   # macos plugin, on macOS only (expands to nothing elsewhere): https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/macos
   # golang  # https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/golang
-  macos   # https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/macos
   docker
   docker-compose
 
@@ -47,10 +50,10 @@ for file in $HOME/.config/zsh/secrets*; do
 done
 
 # https://starship.rs/config
-eval "$(starship init zsh)"
+command -v starship >/dev/null && eval "$(starship init zsh)"
 
 # https://sqlite-utils.datasette.io/en/stable/installation.html
-eval "$(_SQLITE_UTILS_COMPLETE=zsh_source sqlite-utils)"
+command -v sqlite-utils >/dev/null && eval "$(_SQLITE_UTILS_COMPLETE=zsh_source sqlite-utils)"
 
 
 # Herd injected NVM configuration
@@ -87,8 +90,10 @@ export HERD_PHP_85_INI_SCAN_DIR="/Users/jmaxwell/Library/Application Support/Her
 
 # Herd injected PHP 8.4 configuration.
 export HERD_PHP_84_INI_SCAN_DIR="/Users/jmaxwell/Library/Application Support/Herd/config/php/84/"
-eval "$(uv generate-shell-completion zsh)"
-eval "$(uvx --generate-shell-completion zsh)"
+if command -v uv >/dev/null; then
+  eval "$(uv generate-shell-completion zsh)"
+  eval "$(uvx --generate-shell-completion zsh)"
+fi
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
 fpath=(/Users/jmaxwell/.docker/completions $fpath)
 autoload -Uz compinit
@@ -99,6 +104,9 @@ compinit
 fpath=(~/.zsh/completions $fpath)
 
 # https://github.com/Schniz/fnm?tab=readme-ov-file#zsh
-eval "$(fnm env --use-on-cd --shell zsh)"
+command -v fnm >/dev/null && eval "$(fnm env --use-on-cd --shell zsh)"
 
 autoload -U compinit && compinit
+
+# Tailscale CLI (App Store app bundles it; see tailscale.com/docs/reference/tailscale-cli)
+[[ -x /Applications/Tailscale.app/Contents/MacOS/Tailscale ]] && alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"

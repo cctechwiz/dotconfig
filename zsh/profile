@@ -2,11 +2,12 @@
 export PATH="$PATH:/Users/jmaxwell/.docker/bin"
 # End of Docker Desktop section.
 
-# Set PATH, MANPATH, etc., for Homebrew.
-eval "$(/opt/homebrew/bin/brew shellenv)"
-
-# Golang environment variables
-export GOROOT=$(brew --prefix go)/libexec
+# Set PATH, MANPATH, etc., for Homebrew (macOS only).
+if [[ "$OSTYPE" == darwin* ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+  # Golang environment variables
+  export GOROOT=$(brew --prefix go)/libexec
+fi
 export GOPATH=$HOME/go
 export PATH=$GOPATH/bin:$GOROOT/bin:$HOME/.local/bin:$PATH
 
